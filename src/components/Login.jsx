@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
+    const navigate = useNavigate();
   // 1. Setup local state for form inputs and messages
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
@@ -32,13 +34,14 @@ const Login = () => {
       });
 
       // Assuming your Node API returns { token: "JWT_TOKEN_HERE" }
-      const { token } = response.data;
+        const { token } = response.data.data;
 
       if (token) {
         // Save token securely in localStorage for subsequent authenticated requests
         localStorage.setItem('authToken', token);
         setSuccess('Login successful!');
-        
+          alert('Login successful!');
+          navigate('/admin');
         // Optional: Redirect user or update global auth state here
         console.log('Token Saved:', token);
       }
