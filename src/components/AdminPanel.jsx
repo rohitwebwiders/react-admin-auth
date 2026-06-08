@@ -2,27 +2,28 @@ import React, { useState, useEffect } from 'react';
 import Sidebar from './layout/Sidebar';
 import Header from './layout/Header';
 import Footer from './layout/Footer';
+import EditProfile from './EditProfile'; // 1. Import EditProfile component
 
 const AdminPanel = () => {
     const [adminUser, setAdminUser] = useState(null);
+    const [rawToken, setRawToken] = useState('');
+    const [currentView, setView] = useState('dashboard'); // Tracks active tab view
 
     useEffect(() => {
-        // Read token saved during authentication step
         const token = localStorage.getItem('authToken');
         if (token) {
-            try {
-                // Splitting JWT layout components to read embedded profile fields
-                const base64Url = token.split('.')[1];
-                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                const jsonPayload = decodeURIComponent(
-                    window.atob(base64)
-                        .split('')
-                        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-                        .join('')
-                );
+          setRawToken(token);
+          try {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(
+                window.atob(base64)
+                    .split('')
+                    .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                    .join('')
+            );
 
-                const decoded = JSON.parse(jsonPayload);
-                // Map data directly from your specific API response structure
+            const decoded = JSON.parse(jsonPayload);
                 setAdminUser({
                     name: decoded.name || 'Admin User',
                     email: decoded.email
@@ -40,24 +41,35 @@ const AdminPanel = () => {
 
   return (
       <div style={styles.wrapper}>
-          {/* 1. Left Navigation Menu Column */}
-          <Sidebar />
+          {/* Pass active view controls down to track navigation clicks */}
+          <Sidebar currentView={currentView} setView={setView} />
 
-          {/* 2. Main Area Wrapping Top Header, Body & Bottom Footer */}
           <div style={styles.mainLayout}>
               <Header adminUser={adminUser} onLogout={handleLogout} />
         
               <main style={styles.contentBody}>
-                  <div style={styles.welcomeCard}>
-                      <h2>Welcome Back, {adminUser?.name || 'Admin'}! 👋</h2>
-                      <p>Here is what is happening with your system configuration parameters today.</p>
-                  </div>
 
-                  <div style={styles.statsRow}>
-                      <div style={styles.statCard}><h3>1,240</h3><p>Active Users</p></div>
-                      <div style={styles.statCard}><h3>$14,230</h3><p>Monthly Revenue</p></div>
-                      <div style={styles.statCard}><h3>99.9%</h3><p>Server Uptime</p></div>
-                  </div>
+                  {/* Conditional Rendering: Show Dashboard View */}
+                  {currentView === 'dashboard' && (
+                      <>
+                          <div style={styles.welcomeCard}>
+                              <h2>Welcome Back, {adminUser?.name || 'Admin'}! 👋</h2>
+                              <p>Here is what is happening with your system configuration parameters today.</p>
+                          </div>
+
+                          <div style={styles.statsRow}>
+                              <div style={styles.statCard}><h3>1,240</h3><p>Active Users</p></div>
+                              <div style={styles.statCard}><h3>$14,230</h3><p>Monthly Revenue</p></div>
+                              <div style={styles.statCard}><h3>99.9%</h3><p>Server Uptime</p></div>
+                          </div>
+                      </>
+                  )}
+
+                  {/* Conditional Rendering: Show Profile Editor View */}
+                  {currentView === 'profile' && (
+                      <EditProfile adminUser={adminUser} token={rawToken} />
+                  )}
+
               </main>
 
               <Footer />
