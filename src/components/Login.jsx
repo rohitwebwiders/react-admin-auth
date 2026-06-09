@@ -96,6 +96,7 @@ const Login = () => {
             {loading ? 'Logging in...' : 'Sign In'}
           </button>
         </form>
+        <p> Forgot your password? <a href="/forgot-password">Click here</a></p>
       </div>
     </div>
   );

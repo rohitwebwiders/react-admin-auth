@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './components/Login';
 import AdminPanel from './components/AdminPanel';
+import ForgotPassword from './components/ForgotPassword';
 
 // A simple wrapper to guard the admin route
 const ProtectedRoute = ({ children }) => {
@@ -31,6 +32,8 @@ function App() {
             </ProtectedRoute>
           } 
         />
+        {/* Forget Password */}
+        <Route path="/forgot-password" element={<ForgotPassword />} />
 
         {/* Fallback: redirect any unknown URLs back to login */}
         <Route path="*" element={<Navigate to="/" replace />} />
