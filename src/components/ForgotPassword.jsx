@@ -28,14 +28,14 @@ const ForgotPassword = () => {
             });
 
             // Assuming your Node API returns { message: "RESET_LINK_SENT" }
-            const { message } = response.data.data;
+            const { message } = response.data;
 
             if (message) {
-                setSuccess('Reset link sent!');
-                alert('Reset link sent!');
-                navigate('/login');
-                // Optional: Redirect user or update global auth state here
-                console.log('Reset link sent:', message);
+              setSuccess("Reset link sent!");
+              // alert('Reset link sent!');
+              navigate("/login");
+              // Optional: Redirect user or update global auth state here
+              console.log("Reset link sent:", message);
             }
         } catch (err) {
             // Capture error message from Node backend if available

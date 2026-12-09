@@ -63,16 +63,15 @@ const EditProfile = ({ adminUser, token }) => {
     } catch (err) {
 
       if (err.response?.status === 422) {
-
         console.log(err.response.data.errors);
 
         const validationErrors = {};
 
-        err.response.data.errors.forEach(error => {
+        err.response.data.errors.forEach((error) => {
           validationErrors[error.path] = error.msg;
           setMessage({
-            type: 'error',
-            text: error.msg
+            type: "error",
+            text: error.msg,
           });
         });
 
@@ -80,11 +79,11 @@ const EditProfile = ({ adminUser, token }) => {
       } else {
         const errMsg =
           err.response?.data?.message ||
-          'Failed to update profile. Please try again.';
+          "Failed to update profile. Please try again.";
 
         setMessage({
-          type: 'error',
-          text: errMsg
+          type: "error",
+          text: errMsg,
         });
       }
 
